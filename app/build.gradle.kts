@@ -66,6 +66,11 @@ dependencies {
     // Image
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    // Cache stockage interne
+    implementation(libs.androidx.datastore.preferences)
+    // placeServices
+    implementation(libs.play.services.location)
+    implementation(libs.kotlinx.coroutines.play.services)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

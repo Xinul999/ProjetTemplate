@@ -8,11 +8,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.julien.projetrecensement.data.remote.PapillonApi
+import com.julien.projetrecensement.data.session.SessionManager
 import kotlinx.coroutines.launch
-import kotlin.collections.listOf
 
-class PapillonViewModel(private val papillonApi: PapillonApi): ViewModel() {
-    // TODO call repository here
+class PapillonViewModel(
+    private val papillonApi: PapillonApi,
+    private val sessionManager: SessionManager
+): ViewModel() {
+    // Observable notify view
     var papillions: List<Papillon> by mutableStateOf(emptyList<Papillon>())
 
     // coroutine => asynchronisme
@@ -21,7 +24,12 @@ class PapillonViewModel(private val papillonApi: PapillonApi): ViewModel() {
             papillions = papillonApi.getPapillons()
         }
     }
-    // Observable notify view
 
+    // Efface le token et les identifiants sauvegardés, puis prévient l'écran
+    fun logout(onDone: () -> Unit) {
+        viewModelScope.launch {
+            sessionManager.logout()
+            onDone()
+        }
+    }
 }
-
