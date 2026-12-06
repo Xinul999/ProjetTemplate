@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.julien.projetrecensement"
+    namespace = "com.julien.projetbutterfly"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.julien.projettemplate"
+        applicationId = "com.julien.projetbutterfly"
         minSdk = 28
         targetSdk = 37
         versionCode = 1

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ProjetTemplate"
+rootProject.name = "ProjetButterfly"
 include(":app")
  
