@@ -7,8 +7,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.julien.projetbutterfly.presentation.LieuScreen
 import com.julien.projetbutterfly.presentation.LoginScreen
 import com.julien.projetbutterfly.presentation.MapScreen
+import com.julien.projetbutterfly.presentation.ObservationsScreen
 import com.julien.projetbutterfly.presentation.PapillonDetailsScreen
 import com.julien.projetbutterfly.presentation.PapillonScreen
 import kotlinx.serialization.Serializable
@@ -25,6 +27,11 @@ data class PapillonDetailRoute(val id: Int) {}
 
 @Serializable
 object MapRoute
+
+@Serializable
+object LieuRoute
+@Serializable
+data class ObservationsRoute(val type: String, val nom: String)
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -60,6 +67,9 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                 },
                 onMapClick = {
                     navController.navigate(MapRoute)
+                },
+                onLieuxClick = {
+                    navController.navigate(LieuRoute)
                 }
             )
         }
@@ -72,6 +82,17 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         // creation map route navigation
         composable<MapRoute> {
             MapScreen()
+        }
+        // creation lieu navigation
+        composable<LieuRoute> {
+            LieuScreen(
+                onPaysClick = { pays -> navController.navigate(ObservationsRoute("pays", pays)) },
+                onVilleClick = { ville -> navController.navigate(ObservationsRoute("ville", ville)) }
+            )
+        }
+        composable<ObservationsRoute> { entry ->
+            val route = entry.toRoute<ObservationsRoute>()
+            ObservationsScreen(type = route.type, nom = route.nom)
         }
     }
 }

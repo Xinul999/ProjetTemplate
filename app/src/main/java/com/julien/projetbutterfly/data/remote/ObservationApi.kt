@@ -42,5 +42,13 @@ class ObservationApi(private val client: HttpClient, private val tokenManager: T
         checkError(response)
         return response.body<ListeResponse<Observation>>().liste
     }
+
+    suspend fun getObservationsParVille(ville: String): List<Observation> {
+        val response = client.get(BASE_URL) {
+            url { appendPathSegments("liste-par-ville", ville) }
+        }
+        checkError(response)
+        return response.body<ListeResponse<Observation>>().liste
+    }
 }
 

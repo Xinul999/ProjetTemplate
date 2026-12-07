@@ -7,8 +7,10 @@ import com.julien.projetbutterfly.data.remote.PapillonApi
 import com.julien.projetbutterfly.data.remote.createHttpClient
 import com.julien.projetbutterfly.data.session.SessionManager
 import com.julien.projetbutterfly.data.session.TokenManager
+import com.julien.projetbutterfly.presentation.LieuViewModel
 import com.julien.projetbutterfly.presentation.LoginViewModel
 import com.julien.projetbutterfly.presentation.MapViewModel
+import com.julien.projetbutterfly.presentation.ObservationsViewModel
 import com.julien.projetbutterfly.presentation.PapillonDetailsViewModel
 import com.julien.projetbutterfly.presentation.PapillonViewModel
 import org.koin.android.ext.koin.androidContext
@@ -22,6 +24,8 @@ val appModule = module {
     viewModel { (papillonId: Int) -> PapillonDetailsViewModel(papillonId, get(), get(), get() ) }
     viewModel { LoginViewModel(get(), get()) }
     viewModel { MapViewModel(get()) }
+    viewModel { LieuViewModel(get()) }
+    viewModel { (type: String, nom: String) -> ObservationsViewModel(type, nom, get(), get()) }
     // single => une seule instance partagée dans toute l'appli (le token est donc le même partout)
     single { SessionManager(androidContext()) }
     single { createHttpClient(get()) }

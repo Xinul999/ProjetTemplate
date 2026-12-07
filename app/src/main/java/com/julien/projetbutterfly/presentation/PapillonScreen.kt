@@ -2,6 +2,7 @@ package com.julien.projetbutterfly.presentation
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,17 +24,23 @@ fun PapillonScreen(
     papillonViewModel: PapillonViewModel = koinViewModel(),
     onMapClick: () -> Unit,
     onPapillonClick: (Int) -> (Unit),
+    onLieuxClick: () -> Unit,
     onLoggedOut: () -> Unit
 ){
     Column(modifier = Modifier
         .fillMaxSize()
         .padding(16.dp)
     ) {
-        Button(onClick = onMapClick, modifier = Modifier.fillMaxWidth()) {
-            Text("Carte")
-        }
-        TextButton(onClick = { papillonViewModel.logout(onLoggedOut) }) {
-            Text("Se déconnecter")
+        Row {
+            TextButton(onClick = onMapClick) {
+                Text("Carte")
+            }
+            TextButton(onClick = onLieuxClick) {
+                Text("Par ville / pays")
+            }
+            TextButton(onClick = { papillonViewModel.logout(onLoggedOut) }) {
+                Text("Déconnexion")
+            }
         }
         LazyColumn {
             items(papillonViewModel.papillions, key = {it.id} ){ papillon->
