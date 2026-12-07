@@ -1,21 +1,46 @@
 package com.julien.projetbutterfly.data.remote
 
+import com.julien.projetbutterfly.data.model.ListeResponse
+import com.julien.projetbutterfly.data.model.Observation
 import com.julien.projetbutterfly.data.model.ObservationRequest
+import com.julien.projetbutterfly.data.model.Ville
+import com.julien.projetbutterfly.data.session.TokenManager
 import io.ktor.client.HttpClient
+import io.ktor.client.call.body
+import io.ktor.client.request.get
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
+import io.ktor.http.appendPathSegments
 import io.ktor.http.contentType
 
-class ObservationApi(private val client: HttpClient) {
+class ObservationApi(private val client: HttpClient, private val tokenManager: TokenManager) {
 
     // Crée une observation. Route protégée : le token est ajouté
     // automatiquement par defaultRequest (voir ApiClient.kt)
     suspend fun postObservation(idPapillon: Int, nombre: String, latlng: String) {
+        tokenManager.ensureValidToken()
         val response = client.post("$BASE_URL/observation") {
             contentType(ContentType.Application.Json)
             setBody(ObservationRequest(idPapillon, nombre, latlng))
         }
         checkError(response)
     }
+
+    suspend fun getVilles(): List<Ville> {
+        val response = client.get("$BASE_URL/liste-villes")
+        checkError(response)
+        return response.body<ListeResponse<Ville>>().liste
+    }
+
+    // Observations d'un pays. appendPathSegments encode le nom dans l'URL
+    // (espaces, accents, apostrophes : "Côte d'Ivoire" -> "C%C3%B4te%20d'Ivoire")
+    suspend fun getObservationsParPays(pays: String): List<Observation> {
+        val response = client.get(BASE_URL) {
+            url { appendPathSegments("liste-par-pays", pays) }
+        }
+        checkError(response)
+        return response.body<ListeResponse<Observation>>().liste
+    }
 }
+

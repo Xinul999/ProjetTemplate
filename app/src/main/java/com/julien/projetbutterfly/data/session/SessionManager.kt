@@ -17,7 +17,7 @@ class SessionManager(private val context: Context) {
     // Le token est gardé en mémoire : il n'est valable que 30 minutes,
     // donc inutile de le sauvegarder. On se reconnecte à chaque lancement.
     var token: String? = null
-
+    var expiresAt: Long = 0
     private val emailKey = stringPreferencesKey("email")
     private val passwordKey = stringPreferencesKey("password")
     private val lastLoginKey = longPreferencesKey("last_login")
@@ -48,6 +48,7 @@ class SessionManager(private val context: Context) {
     // Déconnexion : on oublie le token et les identifiants
     suspend fun logout() {
         token = null
+        expiresAt = 0
         context.dataStore.edit { it.clear() }
     }
 }
