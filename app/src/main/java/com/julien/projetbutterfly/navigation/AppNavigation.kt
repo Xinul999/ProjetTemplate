@@ -8,6 +8,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.julien.projetbutterfly.presentation.LoginScreen
+import com.julien.projetbutterfly.presentation.MapScreen
 import com.julien.projetbutterfly.presentation.PapillonDetailsScreen
 import com.julien.projetbutterfly.presentation.PapillonScreen
 import kotlinx.serialization.Serializable
@@ -22,6 +23,8 @@ object PapillonsListRoute {}
 @Serializable
 data class PapillonDetailRoute(val id: Int) {}
 
+@Serializable
+object MapRoute
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -54,6 +57,9 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                     navController.navigate(LoginRoute) {
                         popUpTo(PapillonsListRoute) { inclusive = true }
                     }
+                },
+                onMapClick = {
+                    navController.navigate(MapRoute)
                 }
             )
         }
@@ -61,6 +67,11 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         composable<PapillonDetailRoute> { entry ->
             val route = entry.toRoute<PapillonDetailRoute>()
             PapillonDetailsScreen(papillonId = route.id)
+        }
+
+        // creation map route navigation
+        composable<MapRoute> {
+            MapScreen()
         }
     }
 }
