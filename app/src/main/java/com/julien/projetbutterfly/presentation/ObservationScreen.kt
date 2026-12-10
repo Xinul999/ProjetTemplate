@@ -1,42 +1,39 @@
 package com.julien.projetbutterfly.presentation
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.julien.projetbutterfly.data.model.Observation
-import com.julien.projetbutterfly.data.remote.ObservationApi
-import com.julien.projetbutterfly.data.remote.PapillonApi
-import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
-class ObservationsViewModel(
+@Composable
+fun ObservationsScreen(
     type: String,
     nom: String,
-    private val observationApi: ObservationApi,
-    private val papillonApi: PapillonApi
-) : ViewModel() {
-
-    val titre = nom
-    var observations by mutableStateOf<List<Observation>>(emptyList())
-    var nomsPapillons by mutableStateOf<Map<String, String>>(emptyMap())
-    var isLoading by mutableStateOf(true)
-    var errorMessage by mutableStateOf<String?>(null)
-
-    init {
-        viewModelScope.launch {
-            try {
-                observations = if (type == "ville") {
-                    observationApi.getObservationsParVille(nom)
-                } else {
-                    observationApi.getObservationsParPays(nom)
-                }
-                nomsPapillons = papillonApi.getPapillons()
-                    .associate { it.id.toString() to it.nom }
-            } catch (e: Exception) {
-                errorMessage = e.message ?: "Erreur de chargement"
-            }
-            isLoading = false
+    viewModel: ObservationsViewModel = koinViewModel(parameters = { parametersOf(type, nom) })
+) {
+    LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp)) {
+        item {
+            Text("Observations : ${viewModel.titre}", style = MaterialTheme.typography.headlineMedium)
+            if (viewModel.isLoading) CircularProgressIndicator()
+            viewModel.errorMessage?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        }
+        items(viewModel.observations, key = { it.id }) { observation ->
+            // Nom du papillon si on le connaît, sinon son numéro
+            val nom = viewModel.nomsPapillons[observation.idPapillon]
+                ?: "Papillon n°${observation.idPapillon}"
+            ListItem(
+                headlineContent = { Text("$nom : ${observation.nombre} individu(s)") },
+                supportingContent = { Text("${observation.ville}, ${observation.pays}") }
+            )
         }
     }
 }

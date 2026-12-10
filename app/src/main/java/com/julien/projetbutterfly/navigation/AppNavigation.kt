@@ -10,6 +10,7 @@ import androidx.navigation.toRoute
 import com.julien.projetbutterfly.presentation.LieuScreen
 import com.julien.projetbutterfly.presentation.LoginScreen
 import com.julien.projetbutterfly.presentation.MapScreen
+import com.julien.projetbutterfly.presentation.MonObservationScreen
 import com.julien.projetbutterfly.presentation.ObservationsScreen
 import com.julien.projetbutterfly.presentation.PapillonDetailsScreen
 import com.julien.projetbutterfly.presentation.PapillonScreen
@@ -32,7 +33,8 @@ object MapRoute
 object LieuRoute
 @Serializable
 data class ObservationsRoute(val type: String, val nom: String)
-
+@Serializable
+object MonObservationRoute
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
@@ -68,18 +70,22 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                 onMapClick = {
                     navController.navigate(MapRoute)
                 },
-                onLieuxClick = {
+                onLieuClick = {
                     navController.navigate(LieuRoute)
+                },
+                onMonObservationClick = {
+                    navController.navigate(MonObservationRoute)
                 }
             )
         }
-        // creation des routes pour la navigation
+
+        // creation Papillon detail navigation
         composable<PapillonDetailRoute> { entry ->
             val route = entry.toRoute<PapillonDetailRoute>()
             PapillonDetailsScreen(papillonId = route.id)
         }
 
-        // creation map route navigation
+        // creation map navigation
         composable<MapRoute> {
             MapScreen()
         }
@@ -90,9 +96,15 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                 onVilleClick = { ville -> navController.navigate(ObservationsRoute("ville", ville)) }
             )
         }
+        // creation Observation navigation
         composable<ObservationsRoute> { entry ->
             val route = entry.toRoute<ObservationsRoute>()
             ObservationsScreen(type = route.type, nom = route.nom)
+        }
+
+        // creation Mon Observation navigation
+        composable<MonObservationRoute> {
+            MonObservationScreen()
         }
     }
 }

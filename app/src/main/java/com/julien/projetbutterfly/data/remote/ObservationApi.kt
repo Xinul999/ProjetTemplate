@@ -1,6 +1,7 @@
 package com.julien.projetbutterfly.data.remote
 
 import com.julien.projetbutterfly.data.model.ListeResponse
+import com.julien.projetbutterfly.data.model.MonObservation
 import com.julien.projetbutterfly.data.model.Observation
 import com.julien.projetbutterfly.data.model.ObservationRequest
 import com.julien.projetbutterfly.data.model.Ville
@@ -49,6 +50,13 @@ class ObservationApi(private val client: HttpClient, private val tokenManager: T
         }
         checkError(response)
         return response.body<ListeResponse<Observation>>().liste
+    }
+
+    suspend fun getMesObservations(): List<MonObservation> {
+        tokenManager.ensureValidToken()
+        val response = client.get("$BASE_URL/mes-observations")
+        checkError(response)
+        return response.body<ListeResponse<MonObservation>>().liste
     }
 }
 

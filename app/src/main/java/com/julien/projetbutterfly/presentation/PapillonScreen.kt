@@ -24,7 +24,8 @@ fun PapillonScreen(
     papillonViewModel: PapillonViewModel = koinViewModel(),
     onMapClick: () -> Unit,
     onPapillonClick: (Int) -> (Unit),
-    onLieuxClick: () -> Unit,
+    onLieuClick: () -> Unit,
+    onMonObservationClick: () -> Unit,
     onLoggedOut: () -> Unit
 ){
     Column(modifier = Modifier
@@ -35,8 +36,11 @@ fun PapillonScreen(
             TextButton(onClick = onMapClick) {
                 Text("Carte")
             }
-            TextButton(onClick = onLieuxClick) {
+            TextButton(onClick = onLieuClick) {
                 Text("Par ville / pays")
+            }
+            TextButton(onClick = onMonObservationClick) {
+                Text("Observations")
             }
             TextButton(onClick = { papillonViewModel.logout(onLoggedOut) }) {
                 Text("Déconnexion")
