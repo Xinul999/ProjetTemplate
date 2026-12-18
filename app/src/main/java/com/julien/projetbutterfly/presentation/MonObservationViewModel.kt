@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.julien.projetbutterfly.data.model.MonObservation
 import com.julien.projetbutterfly.data.model.Papillon
 import com.julien.projetbutterfly.data.remote.ObservationApi
@@ -29,6 +30,16 @@ class MonObservationViewModel(
                 errorMessage = e.message ?: "Erreur de chargement"
             }
             isLoading = false
+        }
+    }
+    fun supprimerObservation(releve: String) {
+        viewModelScope.launch {
+            try {
+                observationApi.supprimerObservation(releve)
+                monObservation = monObservation.filter { it.releve != releve }
+            } catch (e: Exception) {
+                errorMessage = e.message ?: "Erreur de suppression"
+            }
         }
     }
 }

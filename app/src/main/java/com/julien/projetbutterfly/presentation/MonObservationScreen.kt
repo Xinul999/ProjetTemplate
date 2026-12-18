@@ -1,11 +1,14 @@
 package com.julien.projetbutterfly.presentation
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -23,7 +26,8 @@ import java.time.format.DateTimeFormatter
 
 @Composable
 fun MonObservationScreen(
-    viewModel: MonObservationViewModel = koinViewModel()
+    viewModel: MonObservationViewModel = koinViewModel(),
+    onEditer: (String) -> Unit
 ){
     LazyColumn(modifier = Modifier
         .fillMaxSize()
@@ -58,6 +62,22 @@ fun MonObservationScreen(
 
                }
             )
+            Row(
+                modifier = Modifier.padding(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ){
+                Button(
+                    onClick = { onEditer(monObservation.releve) }
+
+                ) {
+                    Text("Edition")
+                }
+                Button(
+                    onClick = { viewModel.supprimerObservation(monObservation.releve) }
+                ) {
+                    Text("Supprimer")
+                }
+            }
         }
     }
 }

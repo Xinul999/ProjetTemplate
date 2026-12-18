@@ -13,7 +13,7 @@ suspend fun checkError(response: HttpResponse) {
     if (!response.status.isSuccess()) {
         val message = try {
             response.body<ApiError>().error
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             "Erreur serveur (${response.status.value})"
         }
         throw Exception(message)

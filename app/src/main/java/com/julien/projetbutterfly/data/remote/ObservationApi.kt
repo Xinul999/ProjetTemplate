@@ -8,8 +8,10 @@ import com.julien.projetbutterfly.data.model.Ville
 import com.julien.projetbutterfly.data.session.TokenManager
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
+import io.ktor.client.request.delete
 import io.ktor.client.request.get
 import io.ktor.client.request.post
+import io.ktor.client.request.put
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.appendPathSegments
@@ -57,6 +59,20 @@ class ObservationApi(private val client: HttpClient, private val tokenManager: T
         val response = client.get("$BASE_URL/mes-observations")
         checkError(response)
         return response.body<ListeResponse<MonObservation>>().liste
+    }
+
+    suspend fun supprimerObservation(releve: String) {
+        tokenManager.ensureValidToken()
+        val response = client.delete("$BASE_URL/observation/$releve")
+        checkError(response)
+    }
+    suspend fun modifierObservation(releve: String, idPapillon: Int, nombre: String, latlng: String) {
+        tokenManager.ensureValidToken()
+        val response = client.put("$BASE_URL/observation/$releve") {
+            contentType(ContentType.Application.Json)
+            setBody(ObservationRequest(idPapillon, nombre, latlng))
+        }
+        checkError(response)
     }
 }
 

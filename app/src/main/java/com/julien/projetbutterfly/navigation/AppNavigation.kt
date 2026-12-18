@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.julien.projetbutterfly.presentation.EditionObservationScreen
 import com.julien.projetbutterfly.presentation.LieuScreen
 import com.julien.projetbutterfly.presentation.LoginScreen
 import com.julien.projetbutterfly.presentation.MapScreen
@@ -33,6 +34,10 @@ object MapRoute
 object LieuRoute
 @Serializable
 data class ObservationsRoute(val type: String, val nom: String)
+@Serializable
+data class EditionObservationRoute(val releve: String) {
+}
+
 @Serializable
 object MonObservationRoute
 @Composable
@@ -104,7 +109,18 @@ fun AppNavigation(modifier: Modifier = Modifier) {
 
         // creation Mon Observation navigation
         composable<MonObservationRoute> {
-            MonObservationScreen()
+            MonObservationScreen(
+                onEditer = { releve -> navController.navigate(EditionObservationRoute(releve)) }
+            )
+        }
+
+        // creation Edition navigation
+        composable<EditionObservationRoute> { entry ->
+            val route = entry.toRoute<EditionObservationRoute>()
+            EditionObservationScreen(
+                releve = route.releve,
+                onTermine = { navController.popBackStack() }
+            )
         }
     }
 }
