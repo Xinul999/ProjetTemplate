@@ -10,5 +10,4 @@ data class Observation(
     @SerialName("Compte") val nombre: String,
     @SerialName("LatLng") val latLng: String,
     @SerialName("City") val ville: String,
-    @SerialName("Country") val pays: String
-)
+    @SerialName("Country") val pays: String)
