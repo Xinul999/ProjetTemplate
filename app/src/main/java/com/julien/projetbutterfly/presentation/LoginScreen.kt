@@ -85,9 +85,5 @@ fun LoginScreen(
                 Text(if (viewModel.isRegisterMode) "Déjà un compte ? Se connecter" else "Pas de compte ? S'inscrire")
             }
         }
-
-        viewModel.lastLogin?.let {
-            Text("Dernière connexion : $it", style = MaterialTheme.typography.bodySmall)
-        }
     }
 }

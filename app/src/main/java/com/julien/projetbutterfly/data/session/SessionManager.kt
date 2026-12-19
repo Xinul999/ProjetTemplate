@@ -20,15 +20,13 @@ class SessionManager(private val context: Context) {
     var expiresAt: Long = 0
     private val emailKey = stringPreferencesKey("email")
     private val passwordKey = stringPreferencesKey("password")
-    private val lastLoginKey = longPreferencesKey("last_login")
-
+    private val Context.dataStore by preferencesDataStore(name = "session")
     // Sauvegarde des identifiants + date de dernière connexion
     // (projet pédagogique : en production on chiffrerait le mot de passe)
     suspend fun saveCredentials(email: String, password: String) {
         context.dataStore.edit { prefs ->
             prefs[emailKey] = email
             prefs[passwordKey] = password
-            prefs[lastLoginKey] = System.currentTimeMillis()
         }
     }
 
@@ -40,15 +38,9 @@ class SessionManager(private val context: Context) {
         return SavedCredentials(email, password)
     }
 
-    // Date de dernière connexion (en millisecondes), ou null
-    suspend fun getLastLogin(): Long? {
-        return context.dataStore.data.first()[lastLoginKey]
-    }
-
     // Déconnexion : on oublie le token et les identifiants
     suspend fun logout() {
         token = null
-        expiresAt = 0
         context.dataStore.edit { it.clear() }
     }
 }

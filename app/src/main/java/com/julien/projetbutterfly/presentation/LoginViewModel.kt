@@ -1,8 +1,10 @@
 package com.julien.projetbutterfly.presentation
 
+import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.julien.projetbutterfly.data.remote.AuthApi
@@ -29,9 +31,6 @@ class LoginViewModel(
     init {
         // Au lancement : si des identifiants sont sauvegardés, connexion automatique
         viewModelScope.launch {
-            sessionManager.getLastLogin()?.let {
-                lastLogin = DateFormat.getDateTimeInstance().format(Date(it))
-            }
             val saved = sessionManager.getSavedCredentials()
             if (saved != null) {
                 email = saved.email
