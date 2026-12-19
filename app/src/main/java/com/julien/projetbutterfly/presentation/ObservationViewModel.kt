@@ -10,7 +10,7 @@ import com.julien.projetbutterfly.data.remote.ObservationApi
 import com.julien.projetbutterfly.data.remote.PapillonApi
 import kotlinx.coroutines.launch
 
-class ObservationsViewModel(
+class ObservationViewModel(
     type: String,
     nom: String,
     private val observationApi: ObservationApi,

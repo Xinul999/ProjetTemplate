@@ -18,7 +18,7 @@ import org.koin.core.parameter.parametersOf
 fun ObservationsScreen(
     type: String,
     nom: String,
-    viewModel: ObservationsViewModel = koinViewModel(parameters = { parametersOf(type, nom) })
+    viewModel: ObservationViewModel = koinViewModel(parameters = { parametersOf(type, nom) })
 ) {
     LazyColumn(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         item {

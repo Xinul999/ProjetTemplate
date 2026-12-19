@@ -12,7 +12,7 @@ import com.julien.projetbutterfly.presentation.LieuViewModel
 import com.julien.projetbutterfly.presentation.LoginViewModel
 import com.julien.projetbutterfly.presentation.MapViewModel
 import com.julien.projetbutterfly.presentation.MonObservationViewModel
-import com.julien.projetbutterfly.presentation.ObservationsViewModel
+import com.julien.projetbutterfly.presentation.ObservationViewModel
 import com.julien.projetbutterfly.presentation.PapillonDetailsViewModel
 import com.julien.projetbutterfly.presentation.PapillonViewModel
 import org.koin.android.ext.koin.androidContext
@@ -27,7 +27,7 @@ val appModule = module {
     viewModel { LoginViewModel(get(), get()) }
     viewModel { MapViewModel(get()) }
     viewModel { LieuViewModel(get()) }
-    viewModel { (type: String, nom: String) -> ObservationsViewModel(type, nom, get(), get()) }
+    viewModel { (type: String, nom: String) -> ObservationViewModel(type, nom, get(), get()) }
     viewModel { MonObservationViewModel(get(), get()) }
     viewModel { (releve: String) -> EditionObservationViewModel(releve,get(), get()) }
     // single => une seule instance partagée dans toute l'appli (le token est donc le même partout)
